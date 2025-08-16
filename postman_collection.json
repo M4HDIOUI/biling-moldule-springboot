@@ -1,0 +1,173 @@
+{
+  "info": {
+    "name": "Billing Module API",
+    "_postman_id": "billing-module-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Clients",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/clients",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "clients"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Client",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Foo SAS\", \"email\": \"foo@example.com\", \"siret\": \"12345678900011\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/clients",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "clients"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Invoice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"clientId\": 1, \"date\": \"2025-08-01\", \"lines\": [{\"description\": \"Dev\", \"quantity\": 10, \"unitPriceHt\": 400, \"vatRate\": \"VAT_20\"}, {\"description\": \"Audit\", \"quantity\": 2, \"unitPriceHt\": 500, \"vatRate\": \"VAT_10\"}]}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/invoices",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "invoices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Invoices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/invoices",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "invoices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Invoice by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/invoices/1",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "invoices",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Invoices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic YWRtaW46cGFzc3dvcmQ="
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/invoices/search?clientId=1&start=2025-08-01&end=2025-08-31",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "api",
+            "invoices",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "clientId",
+              "value": "1"
+            },
+            {
+              "key": "start",
+              "value": "2025-08-01"
+            },
+            {
+              "key": "end",
+              "value": "2025-08-31"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
